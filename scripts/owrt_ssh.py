@@ -1,0 +1,11 @@
+import sys, os, paramiko
+host=os.environ.get("OWRT_HOST","192.168.1.1"); user=os.environ.get("OWRT_USER","root"); pw=os.environ.get("OWRT_PASS","")
+cmd=" ".join(sys.argv[1:])
+c=paramiko.SSHClient(); c.set_missing_host_key_policy(paramiko.AutoAddPolicy())
+c.connect(host, username=user, password=pw, timeout=10, look_for_keys=False, allow_agent=False)
+stdin,stdout,stderr=c.exec_command(cmd, timeout=120)
+out=stdout.read().decode('utf-8','replace'); err=stderr.read().decode('utf-8','replace')
+rc=stdout.channel.recv_exit_status(); c.close()
+print(out,end="")
+if err: print("STDERR:",err,file=sys.stderr)
+sys.exit(rc)

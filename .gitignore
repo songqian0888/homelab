@@ -1,0 +1,15 @@
+# 本地备份与凭据：绝不入库
+backups/
+Homelab-bookmarks.html
+*.bak
+*.pass.txt
+*.env
+keys/
+*private*/
+
+# 工具/系统文件
+.workbuddy/
+.DS_Store
+Thumbs.db
+node_modules/
+__pycache__/
