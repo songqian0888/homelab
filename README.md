@@ -2,7 +2,7 @@
 
 > 从两台京东云鲁班刷 OpenWrt，到硬酷 R1 上 PVE + OpenWrt 的 All-in-One 软路由，再到全屋 WiFi 信道优化、WiFi 侧管理通道与国内环境工具集。
 >
-> 更新日期：2026-12-25 · 所有密码、密钥、Tailscale IP、公网出口 IP 均已脱敏
+> 更新日期：2026-12-30 · 所有密码、密钥、Tailscale IP、公网出口 IP 均已脱敏
 
 ![家庭网络拓扑](assets/home-net.png)
 
@@ -10,7 +10,7 @@
 
 ---
 
-## 0. 仓库说明（2026-12-25）
+## 0. 仓库说明（2026-12-30）
 
 本仓库是家庭 Homelab 的**公开记录与同步中心**：本地电脑、GitHub、AI Agent 服务器（VM 102 `~/homelab`）各一份，用 `git pull` 同步。所有文件均已脱敏——不含密码、API Key、magpie Web Key、配对 token、Tailscale IP 与公网出口 IP（统一写作 `<TAILSCALE_IP>`、`<PROXY_EXIT_IP>` 等占位符）。
 
@@ -31,6 +31,7 @@
 | #2 | 硬酷 R1 折腾 All-in-One：PVE 9.3.1 + OpenWrt（[草稿](issues/0002-r1-aio.md)） |
 | #3 | 家庭 Homelab 现状与网络架构（置顶，[草稿](issues/0003-homelab-overview.md)） |
 | #4 | 硬酷 R1 AI Agent 实践：VM 102 + magpie + Codex/Pi + Alma（[草稿](issues/0004-ai-agent.md)） |
+| #5 | 小米电视 EA75 2022款去广告与桌面守护：ADB 禁用广告包 + Aerial + 存储清理（[草稿](issues/0005-xiaomi-tv-ea75.md)） |
 
 > 约定：`backups/`、`Homelab-bookmarks.html`、密钥与订阅文件不入库（见 `.gitignore`）；新增文档前先检查敏感值，用占位符替代。
 
@@ -50,6 +51,7 @@
 | R1 **AI Agent VM 102** | ✅ Ubuntu 24.04.5 LTS，4C/8G/150G；Codex 0.180.0、pi 1.11.0、herdr-core 0.1.23、magpie 0.1.7603、Alma Server 0.4.3052、Tailscale 1.106.6（已登录） |
 | 全屋无线信道优化 | ✅ 2.4G 三信道错开 1 / 6 / 11，5G 改用 149 信道 |
 | WiFi 侧管理通道 | ✅ 不插网线也能管理 PVE、OpenWrt 与 C52D（见第 4 节） |
+| 小米电视 **EA75 2022款** 去广告 | ✅ ADB 禁用 5 个广告/统计包 + Aerial 桌面守护 + 清原厂桌面残留 767MB（剩余 1.0GB），待机守桌面测试中（见 Issue #5） |
 
 ---
 
@@ -65,7 +67,7 @@
 | **硬酷 R1** | iKOOLCORE R1 · N6005 4C · 16G · 477G NVMe · 4×2.5G (igc) | PVE 宿主机 + OpenWrt VM + AI Agent VM | WAN `192.168.18.165` · PVE `192.168.1.2` · OpenWrt `192.168.1.1` · VM 102 `192.168.1.10` | 运行中 |
 | **我的电脑** | 笔记本 | 管理终端 | WiFi `192.168.18.68` · 有线 `192.168.1.100/24` | — |
 | **米家极客版** | — | IoT | `192.168.18.47` | 接入 AP 未确认 |
-| **小米电视** | — | WiFi 终端（CU-7E8C） | `192.168.18.13` | 运行中 |
+| **小米电视 EA75** | 2022款 · MiTV-ASTP0 · Android 9 · 1.5G+8G | WiFi 终端（CU-7E8C）· Aerial 桌面 | `192.168.18.13` | 运行中；已去广告，存储剩余 1.0GB（见 Issue #5） |
 
 > 两台鲁班按 MAC 尾段命名为 **C52D** 与 **6A68**，方便区分。
 >
@@ -345,7 +347,7 @@ homelab/
 │   └── home-net.html         ← archify 交互式拓扑
 ├── docs/
 │   └── PVE-AI-Agent-实施方案.md
-├── issues/                   ← Issue 草稿（0001~0004 对应 #1~#4）
+├── issues/                   ← Issue 草稿（0001~0005 对应 #1~#5）
 ├── .github/ISSUE_TEMPLATE/   ← Issue 模板
 ├── scripts/
 │   ├── pvessh.py             ← PVE SSH 执行器（密码读 PVE_PASS 环境变量）
